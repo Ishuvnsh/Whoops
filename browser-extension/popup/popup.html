@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WHOOPS Protection</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header class="top"><span class="mark"><span class="loop">◎</span> WHOOPS<span class="reg">®</span></span><span class="label">PROTECTION</span></header>
+
+<section class="block">
+  <div class="row"><div><p class="label">01 / MASTER SWITCH</p><p id="master-note" class="note">Applies to every site you visit.</p></div><button id="master" class="switch" role="switch" aria-checked="true">ON</button></div>
+</section>
+
+<section class="block">
+  <p class="label">02 / PROFILE</p>
+  <div class="profiles" role="radiogroup" aria-label="Protection profile">
+    <label class="profile"><input type="radio" name="profile" value="basic"><span class="idx">01</span><b>Basic</b></label>
+    <label class="profile"><input type="radio" name="profile" value="balanced"><span class="idx">02</span><b>Balanced</b></label>
+    <label class="profile"><input type="radio" name="profile" value="strong"><span class="idx">03</span><b>Strong</b></label>
+  </div>
+  <p id="profile-note" class="note"></p>
+</section>
+
+<section class="block" id="site-block">
+  <div class="row"><div><p class="label">03 / THIS SITE</p><p id="host" class="host">—</p></div><button id="site" class="switch" role="switch" aria-checked="true">PROTECTED</button></div>
+</section>
+
+<section class="block">
+  <p class="label">04 / THIS TAB <span id="tab-meta" class="meta"></span></p>
+  <ul id="report" class="report"><li class="empty">Nothing yet.</li></ul>
+</section>
+
+<div id="reload" class="reload hidden"><span>SETTINGS CHANGED · RELOAD TO APPLY</span><button id="reload-btn" class="outline">RELOAD TAB</button></div>
+<footer class="foot">NOT INVISIBLE. JUST UNOBSERVED. <span class="meta">Research prototype</span></footer>
+<script src="popup.js"></script>
+</body></html>
