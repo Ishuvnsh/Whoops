@@ -3,9 +3,9 @@
 const $=id=>document.getElementById(id);
 let latest=null, busy=false;
 const descriptions={
- basic:"Compatibility-first minimisation of screen dimensions and language detail.",
- balanced:"Broader minimisation including canvas, WebGL, exact timezone and hardware details where collected.",
- strong:"Strictest supported research representation. User-agent and platform details are also suppressed; some sites may behave differently."
+ basic:"Compatibility-first. Generalises screen, language, timezone, hardware, canvas, colour depth, pixel ratio, touch and browser-version detail without removing anything.",
+ balanced:"Much stronger. Coarse screen classes, canvas and WebGL suppressed, timezone and hardware reduced to categories, colour depth, pixel ratio, touch and cookie settings normalised, user-agent and platform reduced to families.",
+ strong:"Strictest. Every collected signal is suppressed or replaced by a common default. Some sites may behave differently."
 };
 const profile=()=>document.querySelector('input[name="profile"]:checked')?.value||"basic";
 const pretty=value=>value===null||value===undefined||value===""?"Not available":typeof value==="object"?JSON.stringify(value):String(value);
@@ -59,7 +59,12 @@ function render(data){
  });
  const before=data.metrics_before||{},after=data.metrics_after||{};
  if(before.records>=2){
-  $("metrics-text").textContent=`Across ${before.records} collected record(s), exact-row uniqueness was ${before.uniqueness_percent}% before applying this profile to the cohort and ${after.uniqueness_percent}% after applying the same profile to each cohort record. Exact-row Shannon entropy: ${before.shannon_entropy_bits} bits before and ${after.shannon_entropy_bits} bits after. Collision rate: ${before.collision_rate_percent}% before and ${after.collision_rate_percent}% after. These are local dataset statistics, not evidence of anonymity or browser-level blocking.`;
+  const cohort=data.cohort||{}, anon=data.anonymity_set;
+  const scope=cohort.reference?`${before.records} records (${cohort.reference} reference + ${cohort.collected} collected)`:`${before.records} collected record(s)`;
+  const once=(m)=>m.unique_once_percent??m.uniqueness_percent;
+  let text=`Across ${scope}, ${once(before)}% of records had a combination of signals that no other record shared before protection, and ${once(after)}% after applying this profile to every record. Exact-row Shannon entropy: ${before.shannon_entropy_bits} bits before and ${after.shannon_entropy_bits} bits after. Collision rate: ${before.collision_rate_percent}% before and ${after.collision_rate_percent}% after.`;
+  if(anon)text+=` This record was indistinguishable from ${anon.before} record(s) (${anon.before_percent}% of the dataset) before and ${anon.after} (${anon.after_percent}% of the dataset) after.`;
+  $("metrics-text").textContent=text+" These are local dataset statistics, not evidence of anonymity or browser-level blocking.";
  }else{$("metrics-text").textContent="No collected cohort was available for a meaningful dataset-level calculation. No uniqueness, entropy or collision figures have been invented.";}
  const ab=data.feature_ablation||{}, abRows=$("ablation-rows");abRows.replaceChildren();
  $("ablation-note").textContent=ab.note||"Feature-ablation analysis unavailable.";

@@ -31,9 +31,9 @@
     <section class="panel protection-panel">
       <div class="panel-heading"><div><p class="eyebrow">02 / SELECT POLICY</p><h2>Choose protection profile</h2></div></div>
       <div class="protection-profiles">
-        <label class="profile-option"><input type="radio" name="profile" value="basic" checked><span><b>Basic Protection</b><small>Compatibility-first. Generalises screen dimensions and language detail.</small></span></label>
-        <label class="profile-option"><input type="radio" name="profile" value="balanced"><span><b>Balanced Protection</b><small>Also suppresses canvas, WebGL, exact timezone and hardware detail where collected.</small></span></label>
-        <label class="profile-option"><input type="radio" name="profile" value="strong"><span><b>Strong Protection</b><small>Also suppresses user-agent and platform details. Some sites may behave differently.</small></span></label>
+        <label class="profile-option"><input type="radio" name="profile" value="basic" checked><span><b>Basic Protection</b><small>Compatibility-first. Generalises screen, language, timezone, hardware, canvas, colour depth, touch and browser version without removing anything.</small></span></label>
+        <label class="profile-option"><input type="radio" name="profile" value="balanced"><span><b>Balanced Protection</b><small>Much stronger. Suppresses canvas and WebGL, reduces timezone, hardware, user-agent and platform to categories, and normalises display, touch and cookie settings.</small></span></label>
+        <label class="profile-option"><input type="radio" name="profile" value="strong"><span><b>Strong Protection</b><small>Strictest. Suppresses every collected signal or replaces it with a common default. Some sites may behave differently.</small></span></label>
       </div>
       <p id="profile-description" class="muted">Compatibility-first minimisation. Only supported fields that actually change will be marked protected.</p>
       <button id="apply-protection" class="primary" type="button" disabled>APPLY PROTECTION</button>
@@ -62,7 +62,7 @@
         <p><b>Protection record:</b> <code id="protection-id">—</code></p>
         <p><b>Timestamp:</b> <span id="protection-time">—</span></p>
         <h3>Policies applied</h3><ul id="policy-list"></ul>
-        <div class="metrics-note"><b>Dataset analysis:</b><p id="metrics-text">—</p><p class="muted">Cohort metrics are descriptive measurements of the local collected dataset. A lower uniqueness value alone does not prove that tracking has been prevented.</p></div>
+        <div class="metrics-note"><b>Dataset analysis:</b><p id="metrics-text">—</p><p class="muted">Cohort metrics are descriptive measurements of the reference dataset plus the records collected on this server. A lower uniqueness value alone does not prove that tracking has been prevented.</p></div>
         <div class="metrics-note"><b>Existing WHOOPS feature-ablation analysis</b><p id="ablation-note">—</p><p id="ablation-uniqueness"></p>
           <div class="table-wrap"><table class="signal-table"><thead><tr><th>Feature group</th><th>Original contribution (pp)</th><th>Protected contribution (pp)</th></tr></thead><tbody id="ablation-rows"></tbody></table></div>
         </div>
